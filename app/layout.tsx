@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Outfit, Bebas_Neue } from "next/font/google";
+import { Geist, Outfit, Bebas_Neue, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const geist = Geist({
@@ -19,6 +19,13 @@ const bebasNeue = Bebas_Neue({
   weight: "400",
 });
 
+const playfair = Playfair_Display({
+  variable: "--font-serif-editorial",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
   title: "Tanisha Chatterjee — Graphic Designer & Creative Technologist",
   description: "Portfolio of Tanisha Chatterjee — Graphic Designer and Creative Technologist.",
@@ -30,7 +37,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${outfit.variable} ${bebasNeue.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${geist.variable} ${outfit.variable} ${bebasNeue.variable} ${playfair.variable} h-full antialiased`}
+    >
       <body className="min-h-full font-sans">{children}</body>
     </html>
   );

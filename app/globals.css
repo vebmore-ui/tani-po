@@ -9,7 +9,6 @@
   --color-muted: rgba(254, 226, 153, 0.15);
   --color-primary: #fee299;
   --font-display: var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-bebas: var(--font-bebas), sans-serif;
 }
 
 @theme inline {
@@ -19,7 +18,7 @@
   --color-muted: var(--color-muted);
   --color-primary: var(--color-primary);
   --font-display: var(--font-display);
-  --font-bebas: var(--font-bebas);
+  --font-condensed: var(--font-bebas), sans-serif;
 }
 
 body {
@@ -95,6 +94,28 @@ body {
 
 .animate-vertical-ticker {
   animation: verticalTicker 3.5s linear infinite;
+}
+
+.ticker-word {
+  display: inline-block;
+  transform: rotate(-90deg);
+  white-space: nowrap;
+  color: #fa5e13;
+  font-family: "Bebas Neue", "Bebas Neue Fallback", Impact, sans-serif;
+  font-size: clamp(0.52rem, 0.7vw, 0.9rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.12em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vertical-ticker,
+  .animate-mouse-oscillate,
+  .animate-branch-breeze,
+  .animate-branch-shake {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 .animate-branch-breeze {

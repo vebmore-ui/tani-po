@@ -58,7 +58,7 @@ const REEL_PHOTOS: FilmReelPhoto[] = [
 
 export default function FilmReel() {
   return (
-    <div className="relative w-full bg-[#fa5e13] rounded-xl shadow-2xl border-4 border-[#d84a07] overflow-hidden py-4 px-2 sm:px-3 select-none">
+    <div className="relative block w-full shrink-0 bg-[#fa5e13] rounded-xl shadow-2xl border-4 border-[#d84a07] overflow-visible py-4 px-2 sm:px-3 select-none min-h-max h-max" data-film-track>
       {/* Left Sprocket Perforations Track */}
       <div
         aria-hidden="true"
@@ -139,36 +139,27 @@ export default function FilmReel() {
         ))}
 
         {/* FRAME 07: THE NEW WORLD BUTTON FINALE FRAME */}
-        <div className="relative bg-[#141312] border-3 border-[#fee299] rounded-[4px] overflow-hidden shadow-2xl p-6 sm:p-8 text-center flex flex-col items-center justify-center my-2">
-          <div className="w-full flex items-center justify-between text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-[#fee299]/80 mb-3 border-b border-[#fee299]/20 pb-1.5">
-            <span>EXHIBITION ENTRANCE</span>
-            <span className="text-[#fee299] font-bold text-xs">FRAME 07 ★</span>
+        <div className="relative bg-[#141312] border-3 border-[#fee299] rounded-[4px] overflow-hidden shadow-2xl p-6 sm:p-8 text-center flex flex-col items-center justify-center my-2 min-h-[15rem] sm:min-h-[17rem]" data-film-finale>
+          <div className="w-full flex items-center justify-center text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-[#fee299]/80 mb-4 border-b border-[#fee299]/20 pb-2">
+            EXHIBITION ENTRANCE · FRAME 07 ★
           </div>
 
-          <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] text-[#fa5e13] font-bold mb-1.5">
-            Step Into My World
-          </span>
-
           <h3
-            className="text-2xl sm:text-3xl font-black uppercase text-[#fee299] tracking-tight mb-2 leading-tight"
+            className="text-2xl sm:text-3xl font-black text-[#fee299] tracking-tight mb-2 leading-tight"
             style={{ fontFamily: "var(--font-outfit), sans-serif" }}
           >
-            Curved 3D Gallery
+            Enter My World
           </h3>
 
-          <p className="text-xs sm:text-sm text-neutral-300 mb-6 max-w-xs leading-relaxed">
-            Walk through the physical art gallery and explore all graphic design exhibits on architectural walls.
+          <p className="text-xs sm:text-sm text-neutral-200 mb-6 max-w-xs leading-relaxed">
+            Step into the Curved 3D Graphic Design Gallery
           </p>
 
-          {/* THE NEW WORLD BUTTON */}
           <Link
             href="/gallery"
-            className="group/btn relative inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 sm:py-4.5 rounded-full bg-[#fa5e13] text-[#fee299] font-black text-sm sm:text-base uppercase tracking-wider shadow-2xl hover:bg-[#ff6f26] hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-[#fee299] pointer-events-auto"
+            className="group/btn relative z-30 inline-flex items-center justify-center gap-2 px-8 sm:px-10 py-4 rounded-full bg-[#fa5e13] text-[#fee299] font-black text-sm sm:text-base uppercase tracking-wider shadow-2xl hover:bg-[#ff6f26] hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-[#fee299] pointer-events-auto focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#fee299]"
           >
-            <span>Enter My World</span>
-            <span className="text-xl leading-none transition-transform duration-200 group-hover/btn:translate-x-1.5">
-              →
-            </span>
+            Enter My World →
           </Link>
         </div>
       </div>

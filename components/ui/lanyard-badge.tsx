@@ -728,18 +728,18 @@ export default function LanyardBadge({
             }}
             onPointerDown={(e) => e.stopPropagation()}
             aria-pressed={showBack}
-            className="absolute left-[calc(100%+14px)] top-[22%] z-20 inline-flex flex-col items-center justify-center gap-3 rounded-full border border-[var(--color-border)] bg-[var(--color-background)]/90 px-2.5 py-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-foreground)] shadow-lg backdrop-blur transition-all hover:bg-[var(--color-muted)] hover:scale-105 active:scale-95 pointer-events-auto cursor-pointer"
-            style={{
-              writingMode: "vertical-rl",
-            }}
+            className="absolute left-[calc(100%+14px)] top-[20%] z-20 inline-flex flex-col items-center justify-center gap-3 rounded-full border border-[#fa5e13]/30 bg-[#fee299] px-2.5 py-4 text-xs font-semibold uppercase tracking-widest text-[#fa5e13] shadow-lg transition-all hover:bg-[#fde6a8] hover:scale-105 active:scale-95 pointer-events-auto cursor-pointer"
           >
-            <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform duration-500 motion-reduce:transition-none" style={{ transform: showBack ? "scaleY(-1)" : "none" }}>
+            <svg viewBox="0 0 24 24" width={15} height={15} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 transition-transform duration-500 motion-reduce:transition-none" style={{ transform: showBack ? "rotate(180deg)" : "none" }}>
               <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" />
               <path d="M21 3v5h-5" />
               <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" />
               <path d="M3 21v-5h5" />
             </svg>
-            <span className="rotate-180 text-[11px] font-medium tracking-[0.22em] whitespace-nowrap">
+            <span
+              className="rotate-180 text-[11px] font-bold tracking-[0.22em] whitespace-nowrap leading-none"
+              style={{ writingMode: "vertical-rl" }}
+            >
               {showBack ? "Show front" : "Show back"}
             </span>
           </button>

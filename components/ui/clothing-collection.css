@@ -1,0 +1,379 @@
+.collection-transition {
+  transform: translate3d(calc(var(--collection-progress, 0) * -100%), 0, 0);
+  will-change: transform;
+}
+
+.collection-rack {
+  transform: translate3d(calc((1 - var(--collection-progress, 0)) * 100%), 0, 0);
+  will-change: transform;
+}
+
+/* Studio stage shell — realistic boutique steel rack with grounded base plates */
+.collection-rail-shell {
+  isolation: isolate;
+  position: relative;
+  padding-top: 22px;
+  padding-bottom: 18px;
+}
+
+/* Left & right brushed stainless tubular uprights */
+.rail-upright {
+  position: absolute;
+  z-index: 1;
+  top: 28px;
+  bottom: 12px;
+  width: 9px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    #78756e 0%,
+    #cfccc4 28%,
+    #ffffff 48%,
+    #c6c2b9 70%,
+    #6e6b65 100%
+  );
+  box-shadow:
+    1px 4px 10px rgb(28 25 20 / 16%),
+    inset 0 0 1px rgb(255 255 255 / 70%);
+}
+
+.rail-upright-left {
+  left: 1.8%;
+}
+
+.rail-upright-right {
+  right: 1.8%;
+}
+
+/* Machined steel elbow joints connecting crossbar to uprights */
+.rail-cap {
+  position: absolute;
+  z-index: 4;
+  top: 7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid #969289;
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #dcd9d0 45%, #8f8b83 85%, #69665f 100%);
+  box-shadow: 0 3px 6px rgb(26 24 20 / 22%);
+}
+
+.rail-cap-left {
+  left: calc(1.8% - 4px);
+}
+
+.rail-cap-right {
+  right: calc(1.8% - 4px);
+}
+
+/* Main top horizontal stainless crossbar — hangers hook directly onto this */
+.rail-crossbar {
+  position: absolute;
+  z-index: 3;
+  top: 9px;
+  left: 1.5%;
+  right: 1.5%;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid #9b978e;
+  background: linear-gradient(
+    180deg,
+    #d2cfc7 0%,
+    #ffffff 24%,
+    #eae7e0 48%,
+    #9f9b92 80%,
+    #cfcbc3 100%
+  );
+  box-shadow:
+    0 6px 12px rgb(25 22 18 / 16%),
+    0 1px 2px rgb(25 22 18 / 12%);
+}
+
+.rail-highlight {
+  position: absolute;
+  top: 2px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 88%);
+}
+
+/* Grounded weighted floor base feet beneath each upright */
+.rail-foot-plate {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  width: 72px;
+  height: 10px;
+  border-radius: 4px;
+  border: 1px solid #9d9990;
+  background: linear-gradient(180deg, #ece9e2 0%, #b5b1a8 65%, #8b877f 100%);
+  box-shadow:
+    0 7px 14px rgb(24 22 18 / 20%),
+    inset 0 1px 1px rgb(255 255 255 / 80%);
+}
+
+.rail-foot-left {
+  left: calc(1.8% - 31px);
+}
+
+.rail-foot-right {
+  right: calc(1.8% - 31px);
+}
+
+/* Soft ambient studio shadow along the floor behind the rack */
+.rail-floor-shadow {
+  position: absolute;
+  z-index: -1;
+  left: 4%;
+  right: 4%;
+  bottom: -4px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(32 28 22 / 14%) 0%, rgb(32 28 22 / 0%) 72%);
+  pointer-events: none;
+}
+
+/* Garment strip sitting directly beneath/over the crossbar */
+.rail-products {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding: 0 8%;
+  margin-top: -21px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* Individual garment slot on the rack */
+.collection-product {
+  position: relative;
+  transform: translate3d(
+    calc(var(--neighbor-shift, 0px) + var(--rail-brush-shift, 0px)),
+    0,
+    0
+  );
+  transform-origin: 50% 14px;
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 320ms ease,
+    opacity 240ms ease;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cohesive hanging assembly with uniform per-garment local perspective so all 4 shirts angle evenly sideways */
+.garment-hang-pivot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform-origin: 50% 14px;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateY(54deg) scale(0.95);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle organic sway on the cloth layer when resting */
+.garment-cloth-layer {
+  transform-origin: 50% 6%;
+  animation: fabricMicroDrift 6.4s ease-in-out infinite;
+  animation-delay: calc(var(--garment-index, 0) * -0.75s);
+}
+
+/* Pure 3D container (NO filter/opacity/overflow here so preserve-3d & backface-visibility never flatten!) */
+.garment-body {
+  position: relative;
+  z-index: 2;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateY(0deg);
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.garment-body.is-flipped {
+  transform: perspective(900px) rotateY(180deg);
+}
+
+/* Apply shadows directly onto each 3D face so backface-visibility works cleanly */
+.garment-face,
+.garment-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  filter: brightness(0.95) drop-shadow(-8px 16px 18px rgb(24 21 17 / 20%));
+  transition: filter 360ms ease;
+}
+
+.garment-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* When cursor comes near / hovers / focuses / selects: smoothly turn toward the screen (rotateY 0deg) */
+.collection-product.is-focused,
+.collection-product:hover,
+.collection-product:focus-visible {
+  z-index: 15;
+}
+
+.collection-product.is-focused .garment-hang-pivot,
+.collection-product:hover .garment-hang-pivot,
+.collection-product:focus-visible .garment-hang-pivot {
+  transform: perspective(900px) rotateY(0deg) translate3d(0, 0, 26px) scale(1.06);
+}
+
+.collection-product.is-focused .garment-face,
+.collection-product:hover .garment-face,
+.collection-product:focus-visible .garment-face,
+.collection-product.is-focused .garment-face-back,
+.collection-product:hover .garment-face-back,
+.collection-product:focus-visible .garment-face-back {
+  filter: brightness(1) drop-shadow(0 24px 26px rgb(24 21 17 / 24%));
+}
+
+/* Selected garment faces straight ahead as main focus */
+.collection-product.is-selected {
+  z-index: 20;
+}
+
+.collection-product.is-selected .garment-hang-pivot {
+  transform: perspective(900px) rotateY(0deg) translate3d(0, 0, 38px) scale(1.09);
+}
+
+.collection-product.is-selected .garment-face,
+.collection-product.is-selected .garment-face-back {
+  filter: brightness(1.02) drop-shadow(0 28px 30px rgb(22 19 15 / 26%));
+}
+
+/* Soft back illumination halo behind focused/selected garment */
+.collection-product.is-focused::after,
+.collection-product:hover::after,
+.collection-product.is-selected::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 44px;
+  left: 6%;
+  width: 88%;
+  height: 66%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 78%) 0%, rgb(255 255 255 / 0%) 72%);
+  pointer-events: none;
+}
+
+.rail-hint {
+  margin-top: 12px;
+  color: rgb(35 33 29 / 48%);
+  font: 10px/1.4 "Bebas Neue", "Bebas Neue Fallback", sans-serif;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .collection-rail-shell {
+    padding-top: 20px;
+    padding-bottom: 14px;
+  }
+
+  .rail-upright {
+    top: 22px;
+    bottom: 10px;
+    width: 6px;
+  }
+
+  .rail-crossbar {
+    top: 8px;
+    height: 11px;
+  }
+
+  .rail-cap {
+    top: 5px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .rail-foot-plate {
+    width: 44px;
+    height: 8px;
+  }
+
+  .rail-foot-left {
+    left: calc(1.8% - 19px);
+  }
+
+  .rail-foot-right {
+    right: calc(1.8% - 19px);
+  }
+
+  .rail-products {
+    justify-content: flex-start;
+    gap: 12px;
+    margin: -19px 4.2% 0;
+    padding: 0 4% 14px;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+  }
+
+  .rail-products::-webkit-scrollbar {
+    display: none;
+  }
+
+  .collection-product {
+    flex: 0 0 46%;
+    min-width: 138px;
+    max-width: 168px;
+    scroll-snap-align: center;
+    transform: translate3d(var(--neighbor-shift, 0px), 0, 0);
+  }
+
+  .garment-hang-pivot {
+    transform: perspective(900px) rotateY(42deg) scale(0.96);
+  }
+
+  .collection-product.is-focused .garment-hang-pivot,
+  .collection-product:hover .garment-hang-pivot,
+  .collection-product:focus-visible .garment-hang-pivot,
+  .collection-product.is-selected .garment-hang-pivot {
+    transform: perspective(900px) rotateY(0deg) translate3d(0, 0, 0) scale(1.05);
+  }
+
+  .rail-hint {
+    margin-top: 4px;
+    font-size: 9px;
+  }
+}
+
+@keyframes fabricMicroDrift {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(0.45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-transition,
+  .collection-rack {
+    will-change: auto;
+  }
+
+  .collection-product,
+  .garment-hang-pivot,
+  .garment-body,
+  .garment-cloth-layer {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}

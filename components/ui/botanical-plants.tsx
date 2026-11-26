@@ -6,99 +6,126 @@ export default function BotanicalPlants() {
   return (
     <div
       aria-hidden="true"
-      className="absolute bottom-0 left-0 z-10 pointer-events-none select-none overflow-hidden h-28 sm:h-32 md:h-36 w-full max-w-2xl opacity-95"
+      className="pointer-events-none absolute bottom-0 left-0 z-10 h-44 w-64 select-none overflow-hidden sm:h-52 sm:w-80 md:h-56 md:w-96"
     >
       <svg
-        viewBox="0 0 680 160"
-        className="w-full h-full object-contain object-bottom"
+        viewBox="0 0 340 220"
+        className="h-full w-full object-contain object-bottom"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* STEM 1 (Far Left — Pink Blossom) */}
-        <path d="M 30 160 Q 45 95 75 55" stroke="#1b4533" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M 40 125 C 20 115 18 135 34 142 C 46 138 46 130 40 125 Z" fill="#235740" />
-        <path d="M 50 105 C 70 95 74 115 56 122 C 48 116 46 110 50 105 Z" fill="#235740" />
-        <path d="M 58 80 C 40 70 38 90 54 96 C 64 92 64 85 58 80 Z" fill="#235740" />
-        {/* Pink Flower at tip */}
-        <g transform="translate(75, 55)">
-          <ellipse cx="-7" cy="-4" rx="6" ry="8" transform="rotate(-30 -7 -4)" fill="#ec4899" />
-          <ellipse cx="7" cy="-4" rx="6" ry="8" transform="rotate(30 7 -4)" fill="#ec4899" />
-          <ellipse cx="0" cy="-8" rx="6" ry="8" fill="#f472b6" />
-          <circle cx="0" cy="-2" r="3.5" fill="#fee299" />
+        <defs>
+          <radialGradient id="poppy-pink" cx="0.5" cy="0.58" r="0.58">
+            <stop offset="0" stopColor="#fce7f3" />
+            <stop offset="0.48" stopColor="#f9a8d4" />
+            <stop offset="0.82" stopColor="#f472b6" />
+            <stop offset="1" stopColor="#ec4899" stopOpacity="0.88" />
+          </radialGradient>
+          <radialGradient id="poppy-pink-deep" cx="0.5" cy="0.55" r="0.6">
+            <stop offset="0" stopColor="#fdf2f8" />
+            <stop offset="0.55" stopColor="#f472b6" />
+            <stop offset="1" stopColor="#db2777" stopOpacity="0.9" />
+          </radialGradient>
+          <radialGradient id="daisy-coral" cx="0.5" cy="0.65" r="0.6">
+            <stop offset="0" stopColor="#e88a7f" />
+            <stop offset="0.7" stopColor="#d96e64" />
+            <stop offset="1" stopColor="#bf564d" stopOpacity="0.9" />
+          </radialGradient>
+          <radialGradient id="pollen-lime" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#f7fee7" />
+            <stop offset="0.6" stopColor="#d9f99d" />
+            <stop offset="1" stopColor="#a3e635" />
+          </radialGradient>
+          <filter id="soft-petal" x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur stdDeviation="0.9" />
+          </filter>
+        </defs>
+
+        {/* Left Foliage & Branching Stems Clustered in Corner */}
+        <g opacity="0.9">
+          <path d="M26 226 Q32 145 18 82" stroke="#536e3d" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M26 226 Q42 150 92 78" stroke="#5a7642" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M44 176 Q14 148 8 118" stroke="#5b7843" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M52 156 Q80 132 104 120" stroke="#536e3d" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M62 226 Q56 172 64 134" stroke="#648349" strokeWidth="2" strokeLinecap="round" />
+
+          {/* Slender Olive/Sage Leaves Grouped Tightly Around Stems */}
+          <ellipse cx="14" cy="146" rx="5" ry="13" transform="rotate(-32 14 146)" fill="#4d6738" />
+          <ellipse cx="38" cy="152" rx="4.5" ry="12" transform="rotate(28 38 152)" fill="#5d7b44" />
+          <ellipse cx="16" cy="182" rx="5.5" ry="14" transform="rotate(-44 16 182)" fill="#496135" />
+          <ellipse cx="44" cy="192" rx="5" ry="13" transform="rotate(35 44 192)" fill="#56723f" />
+          <ellipse cx="64" cy="176" rx="4.5" ry="12" transform="rotate(22 64 176)" fill="#4d6738" />
+          <ellipse cx="52" cy="126" rx="4" ry="11" transform="rotate(-24 52 126)" fill="#5a7642" />
+          <ellipse cx="88" cy="128" rx="4.2" ry="10.5" transform="rotate(42 88 128)" fill="#628047" />
+          <ellipse cx="32" cy="116" rx="4" ry="10" transform="rotate(-18 32 116)" fill="#4c6637" />
+          <ellipse cx="68" cy="108" rx="4" ry="10" transform="rotate(14 68 108)" fill="#597641" />
+          <ellipse cx="8" cy="158" rx="4" ry="11" transform="rotate(-50 8 158)" fill="#587440" />
         </g>
 
-        {/* STEM 2 (Short Orange Poppy) */}
-        <path d="M 110 160 Q 120 110 145 70" stroke="#1b4533" strokeWidth="4" strokeLinecap="round" />
-        <path d="M 116 135 C 95 125 90 145 110 152 C 122 145 122 138 116 135 Z" fill="#235740" />
-        <path d="M 125 115 C 148 105 152 125 132 132 C 122 125 120 118 125 115 Z" fill="#235740" />
-        <path d="M 132 90 C 112 80 108 100 126 106 C 136 102 136 94 132 90 Z" fill="#235740" />
-        {/* Orange Poppy */}
-        <g transform="translate(145, 70)">
-          <ellipse cx="-8" cy="-5" rx="6.5" ry="9" transform="rotate(-35 -8 -5)" fill="#fa5e13" />
-          <ellipse cx="8" cy="-5" rx="6.5" ry="9" transform="rotate(35 8 -5)" fill="#fa5e13" />
-          <ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#e0500d" />
-          <circle cx="0" cy="-3" r="4" fill="#fee299" />
+        {/* Two Coral/Dusty-Rose Daisies Peeking Higher on Left */}
+        <g transform="translate(18, 78)" filter="url(#soft-petal)">
+          <ellipse cx="-14" cy="-6" rx="8" ry="16" transform="rotate(-42 -14 -6)" fill="url(#daisy-coral)" />
+          <ellipse cx="0" cy="-14" rx="8" ry="17" fill="url(#daisy-coral)" />
+          <ellipse cx="13" cy="-7" rx="8" ry="16" transform="rotate(38 13 -7)" fill="url(#daisy-coral)" />
+          <ellipse cx="-8" cy="-11" rx="7" ry="15" transform="rotate(-20 -8 -11)" fill="#ea9389" opacity="0.7" />
+          <ellipse cx="7" cy="-11" rx="7" ry="15" transform="rotate(18 7 -11)" fill="#ea9389" opacity="0.7" />
+          <ellipse cx="0" cy="2" rx="8" ry="5" fill="#6b3430" opacity="0.75" />
         </g>
 
-        {/* STEM 3 (Mid-Left — Vibrant Soft Pink Bell Flower) */}
-        <path d="M 195 160 Q 210 90 235 45" stroke="#1b4533" strokeWidth="4" strokeLinecap="round" />
-        <path d="M 202 135 C 180 125 176 148 196 155 C 208 148 208 140 202 135 Z" fill="#235740" />
-        <path d="M 212 110 C 235 100 240 120 220 128 C 210 120 208 112 212 110 Z" fill="#235740" />
-        <path d="M 220 80 C 198 70 195 92 214 98 C 224 94 224 85 220 80 Z" fill="#235740" />
-        <path d="M 228 62 C 248 55 250 72 234 78 C 226 72 225 65 228 62 Z" fill="#235740" />
-        {/* Multi-petal Pink Blossom */}
-        <g transform="translate(235, 45)">
-          <ellipse cx="-9" cy="-5" rx="6.5" ry="9.5" transform="rotate(-40 -9 -5)" fill="#fb7185" />
-          <ellipse cx="9" cy="-5" rx="6.5" ry="9.5" transform="rotate(40 9 -5)" fill="#fb7185" />
-          <ellipse cx="-4" cy="-11" rx="6" ry="9" transform="rotate(-15 -4 -11)" fill="#f472b6" />
-          <ellipse cx="4" cy="-11" rx="6" ry="9" transform="rotate(15 4 -11)" fill="#f472b6" />
-          <circle cx="0" cy="-4" r="4" fill="#fee299" />
+        <g transform="translate(94, 72)" filter="url(#soft-petal)">
+          <ellipse cx="-14" cy="-5" rx="8" ry="15" transform="rotate(-44 -14 -5)" fill="url(#daisy-coral)" />
+          <ellipse cx="0" cy="-14" rx="8" ry="17" fill="url(#daisy-coral)" />
+          <ellipse cx="14" cy="-5" rx="8" ry="15" transform="rotate(44 14 -5)" fill="url(#daisy-coral)" />
+          <ellipse cx="-7" cy="-10" rx="7" ry="15" transform="rotate(-20 -7 -10)" fill="#ed9b91" opacity="0.72" />
+          <ellipse cx="7" cy="-10" rx="7" ry="15" transform="rotate(20 7 -10)" fill="#ed9b91" opacity="0.72" />
+          <ellipse cx="0" cy="2" rx="8.5" ry="5" fill="#6b3430" opacity="0.75" />
         </g>
 
-        {/* STEM 4 (Center Low Sprout — Beige & Coral Pink Flower) */}
-        <path d="M 290 160 Q 300 120 320 85" stroke="#1b4533" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M 295 140 C 275 130 272 150 290 156 C 300 150 300 142 295 140 Z" fill="#235740" />
-        <path d="M 305 120 C 326 112 328 130 312 136 C 304 130 302 122 305 120 Z" fill="#235740" />
-        <path d="M 312 100 C 295 92 292 110 308 115 C 316 110 316 104 312 100 Z" fill="#235740" />
-        {/* Pink & Orange Dual Blossom */}
-        <g transform="translate(320, 85)">
-          <ellipse cx="-6" cy="-4" rx="5.5" ry="8" transform="rotate(-30 -6 -4)" fill="#fa5e13" />
-          <ellipse cx="6" cy="-4" rx="5.5" ry="8" transform="rotate(30 6 -4)" fill="#ec4899" />
-          <circle cx="0" cy="-3" r="3.5" fill="#fee299" />
+        {/* Stems for Clustered Luminous Pink Poppies */}
+        <path d="M126 226 Q116 178 102 150" stroke="#76a03b" strokeWidth="2.8" strokeLinecap="round" />
+        <path d="M174 226 Q172 168 164 118" stroke="#7da83f" strokeWidth="2.7" strokeLinecap="round" />
+        <path d="M204 226 Q216 186 226 164" stroke="#76a03b" strokeWidth="2.8" strokeLinecap="round" />
+
+        {/* Upper Center Pink Poppy */}
+        <g transform="translate(164, 106)" filter="url(#soft-petal)">
+          <path d="M-32 -12 C-38 -2 -26 20 0 22 C26 20 38 -2 32 -12 C22 -2 8 -6 0 -10 C-8 -6 -22 -2 -32 -12 Z" fill="url(#poppy-pink)" />
+          <ellipse cx="-14" cy="-2" rx="19" ry="16" fill="url(#poppy-pink-deep)" opacity="0.88" />
+          <ellipse cx="14" cy="-2" rx="19" ry="16" fill="url(#poppy-pink)" opacity="0.92" />
+          <ellipse cx="0" cy="4" rx="21" ry="15" fill="#fce7f3" opacity="0.65" />
+          <ellipse cx="0" cy="3" rx="8" ry="5.5" fill="url(#pollen-lime)" />
+          <circle cx="-3" cy="2" r="1.1" fill="#84cc16" />
+          <circle cx="3" cy="3" r="1.1" fill="#84cc16" />
+          <circle cx="0" cy="5" r="1.1" fill="#84cc16" />
         </g>
 
-        {/* STEM 5 (Center-Right — Soft Pink Floral Arch) */}
-        <path d="M 375 160 Q 395 105 430 65" stroke="#1b4533" strokeWidth="4" strokeLinecap="round" />
-        <path d="M 382 135 C 360 125 358 145 378 152 C 388 145 388 138 382 135 Z" fill="#235740" />
-        <path d="M 395 115 C 418 105 422 125 402 132 C 392 125 390 118 395 115 Z" fill="#235740" />
-        <path d="M 406 90 C 385 80 382 100 400 106 C 410 100 410 94 406 90 Z" fill="#235740" />
-        <path d="M 418 75 C 438 68 440 85 424 90 C 418 84 416 78 418 75 Z" fill="#235740" />
-        {/* Pink Flower at tip */}
-        <g transform="translate(430, 65)">
-          <ellipse cx="-7" cy="-5" rx="6" ry="8.5" transform="rotate(-32 -7 -5)" fill="#f472b6" />
-          <ellipse cx="7" cy="-5" rx="6" ry="8.5" transform="rotate(32 7 -5)" fill="#f472b6" />
-          <ellipse cx="0" cy="-9" rx="6" ry="8.5" fill="#f43f5e" />
-          <circle cx="0" cy="-3" r="3.5" fill="#fee299" />
+        {/* Foreground Left Pink Poppy (Large, Lush) */}
+        <g transform="translate(96, 152)" filter="url(#soft-petal)">
+          <ellipse cx="-18" cy="-8" rx="22" ry="20" transform="rotate(-14 -18 -8)" fill="url(#poppy-pink-deep)" />
+          <ellipse cx="18" cy="-10" rx="22" ry="20" transform="rotate(14 18 -10)" fill="url(#poppy-pink)" />
+          <ellipse cx="-12" cy="10" rx="24" ry="19" transform="rotate(-8 -12 10)" fill="url(#poppy-pink)" />
+          <ellipse cx="14" cy="10" rx="22" ry="19" transform="rotate(8 14 10)" fill="#f9a8d4" />
+          <ellipse cx="0" cy="0" rx="21" ry="16" fill="#fdf2f8" opacity="0.72" />
+          <circle cx="0" cy="0" r="10.5" fill="url(#pollen-lime)" />
+          <circle cx="-4" cy="-3" r="1.3" fill="#84cc16" />
+          <circle cx="4" cy="-2" r="1.3" fill="#84cc16" />
+          <circle cx="0" cy="4" r="1.3" fill="#84cc16" />
+          <circle cx="5" cy="3" r="1.1" fill="#a3e635" />
+          <circle cx="-4" cy="4" r="1.1" fill="#a3e635" />
         </g>
 
-        {/* STEM 6 (Right Sprout — Orange Blossom) */}
-        <path d="M 480 160 Q 495 125 520 90" stroke="#1b4533" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M 486 142 C 468 135 465 152 482 158 C 490 152 490 145 486 142 Z" fill="#235740" />
-        <path d="M 498 125 C 518 118 520 135 504 140 C 496 135 495 128 498 125 Z" fill="#235740" />
-        <path d="M 508 105 C 490 98 488 115 504 120 C 512 115 512 108 508 105 Z" fill="#235740" />
-        {/* Orange Flower */}
-        <g transform="translate(520, 90)">
-          <ellipse cx="-5" cy="-3.5" rx="5" ry="7" transform="rotate(-28 -5 -3.5)" fill="#fa5e13" />
-          <ellipse cx="5" cy="-3.5" rx="5" ry="7" transform="rotate(28 5 -3.5)" fill="#fa5e13" />
-          <circle cx="0" cy="-2" r="3" fill="#fee299" />
+        {/* Foreground Right Pink Poppy (Clustered beside left poppy) */}
+        <g transform="translate(226, 166)" filter="url(#soft-petal)">
+          <ellipse cx="-18" cy="-8" rx="22" ry="19" transform="rotate(-12 -18 -8)" fill="url(#poppy-pink)" />
+          <ellipse cx="18" cy="-6" rx="23" ry="19" transform="rotate(15 18 -6)" fill="url(#poppy-pink-deep)" />
+          <ellipse cx="-10" cy="12" rx="22" ry="18" fill="url(#poppy-pink-deep)" />
+          <ellipse cx="12" cy="12" rx="22" ry="18" fill="url(#poppy-pink)" />
+          <ellipse cx="0" cy="2" rx="20" ry="15" fill="#fdf2f8" opacity="0.72" />
+          <circle cx="0" cy="2" r="10" fill="url(#pollen-lime)" />
+          <circle cx="-4" cy="-1" r="1.2" fill="#84cc16" />
+          <circle cx="4" cy="0" r="1.2" fill="#84cc16" />
+          <circle cx="0" cy="6" r="1.2" fill="#84cc16" />
+          <circle cx="-3" cy="5" r="1" fill="#a3e635" />
         </g>
-
-        {/* STEM 7 (Far Right Accent — Rose Pink Bud) */}
-        <path d="M 565 160 Q 578 135 600 110" stroke="#1b4533" strokeWidth="3" strokeLinecap="round" />
-        <path d="M 572 145 C 555 138 552 154 568 160 C 576 155 576 148 572 145 Z" fill="#235740" />
-        <path d="M 584 130 C 602 122 604 138 590 144 C 582 138 580 132 584 130 Z" fill="#235740" />
-        <circle cx="600" cy="110" r="4.5" fill="#ec4899" />
-        <circle cx="600" cy="110" r="2" fill="#fee299" />
       </svg>
     </div>
   )

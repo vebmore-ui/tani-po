@@ -24,7 +24,7 @@ export const GALLERY_EXHIBITS: Artwork[] = [
     imagePath: "",
     aspectRatio: "portrait",
     wall: "left",
-    position: 0.12,
+    position: 0.1,
   },
   {
     id: "exhibit-02",
@@ -37,7 +37,7 @@ export const GALLERY_EXHIBITS: Artwork[] = [
     imagePath: "",
     aspectRatio: "portrait",
     wall: "right",
-    position: 0.22,
+    position: 0.23,
   },
   {
     id: "exhibit-03",
@@ -63,7 +63,7 @@ export const GALLERY_EXHIBITS: Artwork[] = [
     imagePath: "",
     aspectRatio: "square",
     wall: "right",
-    position: 0.48,
+    position: 0.5,
   },
   {
     id: "exhibit-05",
@@ -76,7 +76,7 @@ export const GALLERY_EXHIBITS: Artwork[] = [
     imagePath: "",
     aspectRatio: "portrait",
     wall: "left",
-    position: 0.62,
+    position: 0.64,
   },
   {
     id: "exhibit-06",
@@ -89,7 +89,7 @@ export const GALLERY_EXHIBITS: Artwork[] = [
     imagePath: "",
     aspectRatio: "portrait",
     wall: "right",
-    position: 0.74,
+    position: 0.77,
   },
   {
     id: "exhibit-07",
@@ -102,6 +102,6 @@ export const GALLERY_EXHIBITS: Artwork[] = [
     imagePath: "",
     aspectRatio: "landscape",
     wall: "left",
-    position: 0.86,
+    position: 0.9,
   },
 ]
